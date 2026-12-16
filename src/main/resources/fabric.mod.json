@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "minimalarmoroutline",
+  "version": "${version}",
+  "name": "Minimal Armor Outline",
+  "description": "Menambahkan efek menyala dan outline pada armor yang memiliki Enchantment & Armor Trim.",
+  "authors": ["JavRock"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "id.javrock.armoroutline.MinimalArmorOutlineClient"
+    ]
+  },
+  "mixins": [
+    "minimalarmoroutline.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
