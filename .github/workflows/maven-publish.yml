@@ -17,6 +17,15 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      - name: Resolve latest Fabric API for 1.21.11
+        run: |
+          LATEST_FAPI=$(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml \
+            | grep -oP '(?<=<version>)[^<]+\+1\.21\.11(?=</version>)' \
+            | tail -n 1)
+          echo "Using Fabric API: $LATEST_FAPI"
+          test -n "$LATEST_FAPI"
+          sed -i "s|^fabric_version=.*|fabric_version=${LATEST_FAPI}|" gradle.properties
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
